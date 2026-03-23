@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>保诚「信守明天」定制养老与传承方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pru-red': '#ED1B2E',
+                        'pru-red-light': '#FDF2F2',
+                        'pru-dark': '#1A1A1A',
+                        'pru-gray': '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #F0F2F5;
+            -webkit-tap-highlight-color: transparent;
+            color: #333333;
+        }
+        
+        /* 玻璃拟态卡片 */
+        .glass-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        /* 隐藏顶部导航的滚动条 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* 表格专属：优雅横向滑动与定制滚动条 */
+        .elegant-scrollbar {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+        }
+        .elegant-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .elegant-scrollbar::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 4px;
+            margin: 0 16px;
+        }
+        .elegant-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+
+        /* 动画过渡 */
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 手风琴折叠面板 */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 600px;
+            opacity: 1;
+        }
+
+        /* 小色块样式优化 */
+        .color-block-gray {
+            background-color: #F8F9FA;
+            border-left: 4px solid #DEE2E6;
+        }
+        .color-block-red {
+            background-color: #FDF2F2;
+            border-left: 4px solid #ED1B2E;
+        }
+    </style>
+</head>
+<body class="antialiased pb-12">
+
+    <!-- Header -->
+    <header class="bg-pru-red text-white pt-10 pb-8 px-6 rounded-b-[2rem] shadow-md relative z-10">
+        <div class="max-w-md mx-auto relative">
+            <h1 class="text-[26px] font-bold tracking-tight mb-2 leading-tight">信守明天多元货币计划</h1>
+            <p class="text-red-100 font-medium text-[15px] tracking-wide opacity-90">定制级养老金与家族财富传承方案</p>
+            <div class="absolute -right-2 -top-2 opacity-10 text-6xl">💎</div>
+        </div>
+    </header>
+
+    <!-- Sticky Tab Navigation -->
+    <div class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 mt-[-1rem] pt-6 pb-0">
+        <div class="max-w-md mx-auto">
+            <ul class="flex overflow-x-auto no-scrollbar whitespace-nowrap px-5" id="tab-nav">
+                <li class="pr-5"><button onclick="switchTab('tab-overview', this)" class="tab-btn active pb-3 text-[15px] font-bold text-pru-red border-b-[3px] border-pru-red transition-all">方案总览</button></li>
+                <li class="pr-5"><button onclick="switchTab('tab-withdraw', this)" class="tab-btn pb-3 text-[15px] text-gray-500 border-b-[3px] border-transparent transition-all">提取演示</button></li>
+                <li class="pr-5"><button onclick="switchTab('tab-growth', this)" class="tab-btn pb-3 text-[15px] text-gray-500 border-b-[3px] border-transparent transition-all">长期增值</button></li>
+                <li class="pr-5"><button onclick="switchTab('tab-features', this)" class="tab-btn pb-3 text-[15px] text-gray-500 border-b-[3px] border-transparent transition-all">核心功能</button></li>
+                <li class="pr-4"><button onclick="switchTab('tab-promo', this)" class="tab-btn pb-3 text-[15px] text-gray-500 border-b-[3px] border-transparent transition-all">产品优惠</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="max-w-md mx-auto px-4 mt-6 relative z-20 space-y-6">
+
+        <!-- Tab 1: 方案总览 -->
+        <div id="tab-overview" class="tab-pane animate-fade-in block">
+            <section class="glass-card p-6">
+                <h2 class="text-[18px] font-bold text-pru-dark mb-5 flex items-center">
+                    <span class="w-1.5 h-4 bg-pru-red rounded-full mr-2"></span>方案总览
+                </h2>
+                
+                <!-- 第一部分：基本信息 -->
+                <div class="bg-gray-50 rounded-xl p-5 mb-8 border border-gray-100">
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-3 text-[14px] leading-relaxed">
+                        <div><span class="text-gray-500">受保人：</span> <strong class="text-gray-900 whitespace-nowrap">何先生 (41岁)</strong></div>
+                        <div><span class="text-gray-500">保障年期：</span> <strong class="text-gray-900 whitespace-nowrap">终身</strong></div>
+                        <div><span class="text-gray-500">年缴保费：</span> <strong class="text-gray-900 whitespace-nowrap">30,000 美元</strong></div>
+                        <div><span class="text-gray-500">供款期：</span> <strong class="text-gray-900 whitespace-nowrap">5年</strong></div>
+                        <div class="col-span-2 pt-4 border-t border-gray-200 mt-1 flex justify-between items-center">
+                            <span class="text-gray-600 font-medium">总投入本金：</span> 
+                            <span class="text-pru-red font-bold text-[20px] whitespace-nowrap">150,000 美元</span>
+                        </div>
+                        <div class="col-span-2 bg-white p-3 rounded-lg border border-gray-100 mt-2 shadow-sm text-sm">
+                            <span class="text-gray-500 block mb-1">核心目标：</span> 
+                            <strong class="text-gray-800">稳健增值、高额养老现金流、财富跨代传承</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二部分：执行路径与图表 -->
+                <div>
+                    <h3 class="font-bold text-gray-900 text-[16px] mb-4">方案执行路径</h3>
+                    
+                    <div class="space-y-3 mb-8">
+                        <!-- 阶段一 (色块) -->
+                        <div class="color-block-gray rounded-r-xl p-4">
+                            <h4 class="font-bold text-gray-900 text-[15px] mb-1.5">阶段一：财富播种 <span class="text-[13px] font-normal text-gray-500 ml-1">(41岁-45岁)</span></h4>
+                            <p class="text-[14px] text-gray-600 leading-relaxed text-justify">
+                                每年投入 <strong class="text-gray-900">30,000美元</strong>，连续 <strong class="text-gray-900">5年</strong>，累计本金 <strong class="text-gray-900">150,000美元</strong>。
+                            </p>
+                            <p class="text-[13px] text-gray-500 mt-2 bg-white px-3 py-2 rounded border border-gray-100">
+                                * 亦可选择一次性预缴，享受约 <strong class="text-gray-800">3.8% 特惠利率</strong>（起首只需缴约 $139,412.10）。
+                            </p>
+                        </div>
+                        
+                        <!-- 阶段二 (色块) -->
+                        <div class="color-block-gray rounded-r-xl p-4">
+                            <h4 class="font-bold text-gray-900 text-[15px] mb-1.5">阶段二：财富滚雪球 <span class="text-[13px] font-normal text-gray-500 ml-1">(46岁-59岁)</span></h4>
+                            <p class="text-[14px] text-gray-600 leading-relaxed text-justify">
+                                无需再缴费，让保单全速复利增值。到59岁时，预期总账户价值将增长至约 <strong class="text-gray-900">352,003美元</strong>（近本金的 2.35 倍）。
+                            </p>
+                        </div>
+
+                        <!-- 阶段三 (重点色块) -->
+                        <div class="color-block-red rounded-r-xl p-4">
+                            <h4 class="font-bold text-pru-red text-[15px] mb-1.5">阶段三：丰盛退休，持续领钱 <span class="text-[13px] font-normal text-red-400 ml-1">(60岁-80岁)</span></h4>
+                            <p class="text-[14px] text-gray-700 leading-relaxed text-justify">
+                                从60岁起，每年稳稳提取 <strong class="text-pru-red">30,000美元</strong>：<br>
+                                领到 80岁 时，累计提取 <strong class="text-pru-red">630,000美元</strong> (本金的 4.2 倍)，账户仍余 <strong class="text-pru-red">295,482美元</strong> 继续滚存。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="text-center text-[14px] font-bold text-gray-800 mb-4">预期保单总价值走势</h4>
+                        <div class="relative h-56 w-full">
+                            <canvas id="valueChart"></canvas>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-400 text-center leading-relaxed">
+                            * 图中数据包含非保证分红。<br>
+                            红线代表提取情景下的 <strong class="text-gray-600">总获取价值</strong><br>
+                            （即已累计提取的养老金 + 账户剩余退保价值）。
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab 2: 提取演示 -->
+        <div id="tab-withdraw" class="tab-pane animate-fade-in hidden space-y-6">
+            <section class="glass-card p-6">
+                <h2 class="text-[18px] font-bold text-pru-dark mb-4 flex items-center">
+                    <span class="w-1.5 h-4 bg-pru-red rounded-full mr-2"></span>60岁起退休金提取计划
+                </h2>
+                
+                <p class="text-[14px] text-gray-600 mb-5 leading-relaxed text-justify">
+                    假设何先生从 <strong class="text-gray-900">60岁</strong>（第19个保单年度）起，每年提取 <strong class="text-pru-red">30,000 美元</strong> 作为退休补充，连续提取至 <strong class="text-gray-900">80岁</strong>。
+                </p>
+                
+                <!-- 核心提示色块 -->
+                <div class="bg-red-50 p-4 rounded-xl text-[14px] mb-5 border border-red-100 leading-relaxed text-justify text-red-900">
+                    <strong class="text-pru-red">💡 核心数据：</strong> 提取总额高达 <strong class="text-pru-red text-[16px]">630,000 美元</strong>（为本金的 4.2 倍）。提取完毕后，账户仍有可观的退保价值余额继续增值，随时可用于传承！
+                </div>
+
+                <!-- 滑动提示 -->
+                <div class="flex justify-end mb-2">
+                    <span class="text-[11px] text-gray-400 bg-gray-50 px-3 py-1 rounded-full border border-gray-100 flex items-center gap-1">
+                        👉 向左滑动查看完整数据
+                    </span>
+                </div>
+
+                <!-- 表格 -->
+                <div class="elegant-scrollbar rounded-xl border border-gray-200 bg-white">
+                    <table class="w-full text-[13px] text-left border-collapse whitespace-nowrap">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200">
+                                <th class="py-3 px-4 font-bold text-gray-700">年度/年龄</th>
+                                <th class="py-3 px-4 font-bold text-gray-700 text-right">当年提取</th>
+                                <th class="py-3 px-4 font-bold text-gray-700 text-right">累计提取</th>
+                                <th class="py-3 px-4 font-bold text-gray-700 text-right">退保余额</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第19年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">60岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-800 font-medium text-right">30,000</td>
+                                <td class="py-4 px-4 text-gray-600 text-right">30,000</td>
+                                <td class="py-4 px-4 text-gray-900 font-medium text-right">349,743</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第24年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">65岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-800 font-medium text-right">30,000</td>
+                                <td class="py-4 px-4 text-gray-600 text-right">180,000</td>
+                                <td class="py-4 px-4 text-gray-900 font-medium text-right">368,108</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第29年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">70岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-800 font-medium text-right">30,000</td>
+                                <td class="py-4 px-4 text-gray-600 text-right">330,000</td>
+                                <td class="py-4 px-4 text-gray-900 font-medium text-right">363,468</td>
+                            </tr>
+                            <!-- 关键节点 -->
+                            <tr class="bg-red-50/50">
+                                <td class="py-4 px-4 border-l-2 border-pru-red">
+                                    <span class="text-pru-red text-[11px] block mb-0.5">第39年</span>
+                                    <span class="font-bold text-pru-red text-[14px]">80岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-pru-red font-medium text-right">30,000</td>
+                                <td class="py-4 px-4 font-bold text-pru-red text-[15px] text-right">630,000</td>
+                                <td class="py-4 px-4 text-gray-900 font-medium text-right">295,482</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第50年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">91岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-400 text-right">0</td>
+                                <td class="py-4 px-4 text-gray-600 text-right">630,000</td>
+                                <td class="py-4 px-4 text-gray-900 font-medium text-right">554,660</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 border-b border-gray-100">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第60年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">101岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-400 text-right">0</td>
+                                <td class="py-4 px-4 text-gray-600 text-right">630,000</td>
+                                <td class="py-4 px-4 text-gray-900 font-bold text-[15px] text-right">1,041,174</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab 3: 长期增值表 -->
+        <div id="tab-growth" class="tab-pane animate-fade-in hidden space-y-6">
+            <section class="glass-card p-6">
+                <h2 class="text-[18px] font-bold text-pru-dark mb-4 flex items-center">
+                    <span class="w-1.5 h-4 bg-pru-red rounded-full mr-2"></span>长期增值表 (不提取)
+                </h2>
+                
+                <div class="bg-gray-50 p-4 rounded-xl mb-5 border border-gray-100">
+                    <p class="mb-1 text-[14px] font-bold text-gray-900">全速滚存的复利威力：</p>
+                    <p class="text-[13px] text-gray-600 leading-relaxed text-justify">若您选择 <strong class="text-gray-900">不提取资金</strong>，保单将充分享受时间复利。资产将呈指数级增长，为您和下一代积累丰厚的财富基石。</p>
+                </div>
+
+                <div class="flex justify-end mb-2">
+                    <span class="text-[11px] text-gray-400 bg-gray-50 px-3 py-1 rounded-full border border-gray-100 flex items-center gap-1">
+                        👉 向左滑动查看完整数据
+                    </span>
+                </div>
+
+                <div class="elegant-scrollbar rounded-xl border border-gray-200 bg-white mb-5">
+                    <table class="w-full text-[13px] text-left border-collapse whitespace-nowrap">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200">
+                                <th class="py-3 px-4 font-bold text-gray-700">年度/年龄</th>
+                                <th class="py-3 px-4 font-bold text-gray-700 text-right">已缴本金</th>
+                                <th class="py-3 px-4 font-bold text-gray-700 text-right">总退保价值</th>
+                                <th class="py-3 px-4 font-bold text-gray-700 text-right">增值倍数</th>
+                                <th class="py-3 px-4 font-bold text-gray-700 text-right">预期IRR</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第10年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">51岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-500 text-right">150,000</td>
+                                <td class="py-4 px-4 text-right font-medium text-gray-900">191,759</td>
+                                <td class="py-4 px-4 text-right text-gray-800">1.28倍</td>
+                                <td class="py-4 px-4 text-right text-gray-600">~3.5%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第20年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">61岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-500 text-right">150,000</td>
+                                <td class="py-4 px-4 text-right font-medium text-gray-900">415,701</td>
+                                <td class="py-4 px-4 text-right text-gray-800">2.77倍</td>
+                                <td class="py-4 px-4 text-right text-gray-600">~5.3%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第30年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">71岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-500 text-right">150,000</td>
+                                <td class="py-4 px-4 text-right font-medium text-gray-900">877,924</td>
+                                <td class="py-4 px-4 text-right text-gray-800">5.85倍</td>
+                                <td class="py-4 px-4 text-right text-gray-600">~6.0%</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-400 text-[11px] block mb-0.5">第40年</span>
+                                    <span class="font-bold text-gray-900 text-[14px]">81岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-gray-500 text-right">150,000</td>
+                                <td class="py-4 px-4 text-right font-bold text-gray-900 text-[15px]">1,647,841</td>
+                                <td class="py-4 px-4 text-right text-gray-900 font-medium">10.9倍</td>
+                                <td class="py-4 px-4 text-right text-gray-600">~6.3%</td>
+                            </tr>
+                            <tr class="bg-red-50/50 border-b border-gray-100">
+                                <td class="py-4 px-4 border-l-2 border-pru-red">
+                                    <span class="text-pru-red text-[11px] block mb-0.5">传承</span>
+                                    <span class="font-bold text-pru-red text-[14px]">101岁</span>
+                                </td>
+                                <td class="py-4 px-4 text-pru-red opacity-80 text-right">150,000</td>
+                                <td class="py-4 px-4 text-right font-bold text-pru-red text-[16px]">5,807,841</td>
+                                <td class="py-4 px-4 text-right font-bold text-pru-red">38.7倍</td>
+                                <td class="py-4 px-4 text-right text-pru-red font-medium">~6.5%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="color-block-red rounded-xl p-4 text-[13px] text-gray-700 leading-relaxed text-justify">
+                    <strong class="text-pru-red mb-1 block">💡 核心洞察：</strong>
+                    从长期来看，保单的预期 <strong class="text-gray-900">内部收益率（IRR）</strong> 将逐步攀升并稳定在 <strong class="text-pru-red font-bold">6.5% - 7.0%</strong> 左右。长寿时代的复利资产将完美跨越经济周期，作为优质的家族信托替代品，实现财富的安全跨代传承。
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab 4: 核心功能 -->
+        <div id="tab-features" class="tab-pane animate-fade-in hidden space-y-6">
+            <section class="glass-card p-6">
+                <h2 class="text-[18px] font-bold text-pru-dark mb-4 flex items-center">
+                    <span class="w-1.5 h-4 bg-pru-red rounded-full mr-2"></span>核心功能深度解析
+                </h2>
+                <p class="text-[14px] text-gray-500 mb-5">点击下方条目，展开查看说明。</p>
+                
+                <div class="space-y-3">
+                    <!-- Item 1 -->
+                    <div class="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full text-left px-4 py-4 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-pru-red text-white text-[10px] px-1.5 py-0.5 rounded font-bold">市场首创</span>
+                                <span class="font-bold text-gray-800 text-[15px]">自主入息</span>
+                            </div>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-4 bg-gray-50 text-[13px] text-gray-600 leading-relaxed text-justify">
+                            <div class="pb-4 pt-2 border-t border-gray-100">
+                                自 <strong class="text-gray-800">第5个保单周年日</strong> 开始，您可以向保险公司设立长期、自动化的入息提取指示。保险公司将按照您设定的金额与频率（如每年或每月），自动从保单中提取现金价值并存入银行账户，非常适合作为养老金的专属 <strong class="text-gray-800">“自动发薪”机制</strong>。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full text-left px-4 py-4 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-gray-800 text-[15px]">多元货币转换</span>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-4 bg-gray-50 text-[13px] text-gray-600 leading-relaxed text-justify">
+                            <div class="pb-4 pt-2 border-t border-gray-100">
+                                从 <strong class="text-gray-800">第3个保单周年日</strong> 起，您可以每个保单年度行使一次货币转换选项。支持美元、港元、人民币、英镑、加元、澳元 <strong class="text-gray-800">6 种主流货币互换</strong>。这让您能根据全球经济趋势、子女海外留学或自身海外养老的需求，灵活调整资产计价货币，无惧单一货币汇率波动风险。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full text-left px-4 py-4 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-gray-800 text-[15px]">保单拆分 (开枝散叶)</span>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-4 bg-gray-50 text-[13px] text-gray-600 leading-relaxed text-justify">
+                            <div class="pb-4 pt-2 border-t border-gray-100">
+                                您可将一份保单 <strong class="text-gray-800">拆分为多份</strong>，分别指定给不同的家庭成员。拆分后各自独立运作，是财富精准传承与隔离的绝佳工具。
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full text-left px-4 py-4 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-gray-800 text-[15px]">更换受保人 & 后备受保人</span>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-4 bg-gray-50 text-[13px] text-gray-600 leading-relaxed text-justify">
+                            <div class="pb-4 pt-2 border-t border-gray-100">
+                                可 <strong class="text-gray-800">无限次更换受保人</strong>，或随时设立 <strong class="text-gray-800">“后备受保人”</strong>，确保保单财富持续滚存，实现“一份保单，富过三代”。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: 红利锁定与解锁 -->
+                    <div class="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full text-left px-4 py-4 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-gray-800 text-[15px]">红利锁定与解锁</span>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-4 bg-gray-50 text-[13px] text-gray-600 leading-relaxed text-justify">
+                            <div class="pb-4 pt-2 border-t border-gray-100">
+                                从第10个保单周年日起，您可选择将非保证的“终期红利”转移至“锁定户口”，将其转化为 <strong class="text-pru-red">保证金额</strong>（最高可锁定75%）。免受市场波动影响且赚取利息。未来有需要时，也可行使 <strong class="text-gray-800">解锁功能</strong> 重新投入市场。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6: 学术优异奖 -->
+                    <div class="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full text-left px-4 py-4 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-gray-800 text-[15px]">学术优异奖</span>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-4 bg-gray-50 text-[13px] text-gray-600 leading-relaxed text-justify">
+                            <div class="pb-4 pt-2 border-t border-gray-100">
+                                保诚鼓励年轻一代追求卓越。若受保人在指定考试中（如高考、DSE、雅思等）取得杰出成绩或被世界顶尖大学录取，保诚将额外发放一笔 <strong class="text-gray-800">「学术优异奖金」</strong>，作为实质性嘉奖和祝福。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 7 (原无行为能力选项) -->
+                    <div class="border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                        <button class="accordion-btn w-full text-left px-4 py-4 flex justify-between items-center focus:outline-none" onclick="toggleAccordion(this)">
+                            <span class="font-bold text-gray-800 text-[15px]">无行为能力选项</span>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content px-4 bg-gray-50 text-[13px] text-gray-600 leading-relaxed text-justify">
+                            <div class="pb-4 pt-2 border-t border-gray-100 space-y-2">
+                                <p>若患上严重精神疾病或昏迷等，提供两项保护：</p>
+                                <p>1. <strong class="text-gray-800">保障支付</strong>：提前委任家人代收退保价值（10%-100%）用于医疗或生活。</p>
+                                <p>2. <strong class="text-gray-800">保单权益转让</strong>：预先指定家庭成员，在危机发生时无缝接替成为新保单持有人。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab 5: 产品优惠 -->
+        <div id="tab-promo" class="tab-pane animate-fade-in hidden space-y-6">
+            <section class="glass-card p-6 border-t-4 border-pru-red">
+                <div class="flex items-center mb-5">
+                    <h2 class="text-[18px] font-bold text-pru-dark">限时首年特惠 <span class="text-[13px] text-gray-500 font-normal ml-1">(至2026/03/31)</span></h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- 预缴优惠 -->
+                    <div class="color-block-gray rounded-r-xl p-4">
+                        <h3 class="font-bold text-gray-900 text-[15px] mb-2">
+                            预缴保费尊享特惠利率
+                        </h3>
+                        <p class="text-[13px] text-gray-600 leading-relaxed mb-4 text-justify">
+                            选择一次性预缴5年保费，即可对预缴部分享受高达 <strong class="text-gray-900">每年 3.8%</strong> 的保证特惠利率。
+                        </p>
+                        <div class="bg-white rounded-lg p-4 text-[13px] text-gray-800 border border-gray-100">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-500">原需5年总交：</span>
+                                <span class="text-gray-400 line-through">150,000 美元</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-3">
+                                <strong class="text-gray-900">一笔过预缴仅需：</strong>
+                                <strong class="text-pru-red text-[15px]">139,412.10 美元</strong>
+                            </div>
+                            <div class="border-t border-gray-100 my-2"></div>
+                            <div class="flex justify-between items-center font-bold text-gray-800">
+                                <span>立即为您节省：</span>
+                                <span>10,587.90 美元</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 首年保费回赠 -->
+                    <div class="color-block-red rounded-r-xl p-4">
+                        <h3 class="font-bold text-pru-red text-[15px] mb-2">
+                            高达 19% 首年保费回赠
+                        </h3>
+                        <p class="text-[13px] text-gray-700 leading-relaxed text-justify">
+                            由于您的首年保费处于 $20,000 - $39,999 档位，成功投保即可享受 <strong class="text-pru-red font-bold">7%</strong> 基本首年保费回赠。
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 底部重要申明 (已更新) -->
+        <section class="mt-8 mb-6 px-2">
+            <h3 class="text-[12px] font-bold text-gray-400 mb-3 text-center tracking-widest">— 重要声明 —</h3>
+            <div class="text-[11px] text-gray-400 leading-relaxed text-justify space-y-2 opacity-90">
+                <p>1. 本网页及上述数据仅作为直观的说明摘要，不构成完整的保险合约或具有法律效力的凭证。</p>
+                <p>2. 表格中的“非保证终期红利”及“预期总退保价值”受保险公司投资回报、理赔经验等影响，实际派发金额可能高于或低于展示数据。</p>
+                <p>3. 提取演示中的数据基于假设：在特定保单年度提取指定金额后，剩余的退保价值将相应减少，并影响未来滚存的红利分发基数。实际操作时，需符合保险公司当期规定的最低提取额度与行政规则。</p>
+            </div>
+        </section>
+        
+        <div class="h-8"></div>
+    </main>
+
+    <script>
+        // --- 标签页切换逻辑 ---
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.add('hidden');
+                pane.classList.remove('block');
+            });
+            
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+                targetTab.classList.add('block');
+            }
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-pru-red', 'border-pru-red', 'font-bold', 'active');
+                btn.classList.add('text-gray-500', 'border-transparent');
+            });
+
+            if (element) {
+                element.classList.remove('text-gray-500', 'border-transparent');
+                element.classList.add('text-pru-red', 'border-pru-red', 'font-bold', 'active');
+            }
+            
+            window.scrollTo({
+                top: document.getElementById('tab-nav').offsetTop - 20,
+                behavior: 'smooth'
+            });
+        }
+
+        // --- 核心功能折叠面板逻辑 ---
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            const isOpen = content.classList.contains('open');
+
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                el.classList.remove('open');
+                el.style.paddingTop = '0px';
+                el.style.paddingBottom = '0px';
+                if(el.previousElementSibling && el.previousElementSibling.querySelector('svg')) {
+                    el.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+                }
+            });
+
+            if (!isOpen) {
+                content.classList.add('open');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // --- Chart.js 图表渲染 ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const chartCanvas = document.getElementById('valueChart');
+            if (!chartCanvas) return;
+
+            const ctx = chartCanvas.getContext('2d');
+            
+            const labels = ['41岁', '51岁', '61岁', '71岁', '81岁', '91岁', '101岁'];
+            const dataTotalValue = [0, 191759, 415701, 877924, 1647841, 3093688, 5807841];
+            const dataWithWithdrawal = [0, 191758, 415251, 717094, 925482, 1184660, 1671174];
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '全速滚存 (不提取)',
+                            data: dataTotalValue,
+                            borderColor: '#868E96', // 高级灰
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            pointRadius: 0
+                        },
+                        {
+                            label: '总获取价值 (提取方案)',
+                            data: dataWithWithdrawal,
+                            borderColor: '#ED1B2E', // 保诚红
+                            backgroundColor: 'rgba(237, 27, 46, 0.05)',
+                            fill: true,
+                            borderWidth: 2.5,
+                            tension: 0.4,
+                            pointBackgroundColor: '#FFFFFF',
+                            pointBorderColor: '#ED1B2E',
+                            pointBorderWidth: 2,
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { font: { family: "'Noto Sans SC', sans-serif", size: 11 }, usePointStyle: true, boxWidth: 6 }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleFont: { family: "'Noto Sans SC'", size: 12 },
+                            bodyFont: { family: "'Noto Sans SC'", size: 12 },
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) label += ': ';
+                                    if (context.parsed.y !== null) {
+                                        label += '$' + context.parsed.y.toLocaleString();
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            grid: { color: '#F1F3F5' },
+                            ticks: {
+                                callback: value => value >= 1000000 ? (value / 1000000).toFixed(1) + 'M' : value >= 1000 ? (value / 1000).toFixed(0) + 'k' : value,
+                                font: { size: 10, color: '#ADB5BD' }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 10, color: '#ADB5BD' } }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
